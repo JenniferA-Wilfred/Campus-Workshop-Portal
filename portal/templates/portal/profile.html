@@ -1,0 +1,10 @@
+{% extends 'portal/base.html' %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="form-panel profile-panel"><p class="kicker">ACCOUNT</p><h1>My profile</h1>
+<p><strong>Username:</strong> {{ user.username }}</p><p><strong>Email:</strong> {{ user.email }}</p>
+{% if profile.photo %}<img class="profile-photo" src="{{ profile.photo.url }}" alt="Profile photo">{% else %}<div class="photo-placeholder">No photo uploaded</div>{% endif %}
+<h2>Replace profile photo</h2><form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% for field in form %}<div class="form-field"><label>{{ field.label }}</label>{{ field }}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}
+<button class="primary-button" type="submit">Update photo</button></form></div>
+{% endblock %}
