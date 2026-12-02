@@ -1,0 +1,7 @@
+Django==5.2.19
+gunicorn
+whitenoise
+dj-database-url
+python-dotenv
+Pillow
+psycopg2-binary
