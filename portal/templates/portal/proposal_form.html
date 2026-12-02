@@ -1,0 +1,9 @@
+{% extends 'portal/base.html' %}
+{% block title %}Workshop proposal{% endblock %}
+{% block content %}
+<div class="form-panel"><p class="kicker">SHARE AN IDEA</p><h1>Workshop proposal</h1><p>Proposals are submitted to coordinators for review.</p>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}
+<button class="primary-button" type="submit">Submit proposal</button></form></div>
+{% endblock %}

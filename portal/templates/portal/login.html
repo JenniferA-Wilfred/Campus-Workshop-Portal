@@ -1,0 +1,27 @@
+{% extends 'portal/base.html' %}
+{% block title %}Login | Campus Workshop Portal{% endblock %}
+{% block content %}
+<section class="account-section">
+  <div class="account-card">
+    <p class="kicker">CAMPUS WORKSHOP PORTAL</p>
+    <h1>Welcome<br><em>back.</em></h1>
+    <p class="account-copy">Sign in to create workshops, submit ideas and manage your profile.</p>
+    <form method="post" class="account-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="account-error">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="form-field">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}<p class="account-error">{{ error }}</p>{% endfor %}
+      </div>
+      <div class="form-field">
+        <label for="{{ form.password.id_for_label }}">Password</label>
+        {{ form.password }}
+        {% for error in form.password.errors %}<p class="account-error">{{ error }}</p>{% endfor %}
+      </div>
+      <button class="primary-button account-submit" type="submit">Login <span>↗</span></button>
+    </form>
+    <p class="account-switch">Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
+  </div>
+</section>
+{% endblock %}

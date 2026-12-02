@@ -1,0 +1,21 @@
+{% extends 'portal/base.html' %}
+{% block title %}{{ workshop.title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'workshop_list' %}">← All workshops</a>
+<article class="detail-card">
+{% if workshop.is_upcoming %}<span class="badge upcoming">Upcoming workshop</span>{% else %}<span class="badge past">Past session</span>{% endif %}
+<h1>{{ workshop.title }}</h1><p class="description">{{ workshop.description }}</p>
+<div class="detail-grid">
+<div><label>Speaker</label><p>{{ workshop.speaker_name }}</p></div>
+<div><label>Venue</label><p>{{ workshop.venue }}</p></div>
+<div><label>Start date</label><p>{{ workshop.session_date|date:"d M Y, H:i" }}</p></div>
+<div><label>End date</label><p>{{ workshop.end_date|date:"d M Y, H:i" }}</p></div>
+<div><label>Seat capacity</label><p>{{ workshop.seat_limit }} participants</p></div>
+<div><label>Created by</label><p>{{ workshop.created_by.username }}</p></div>
+</div>
+{% if user.is_authenticated %}
+{% if user.is_staff or user == workshop.created_by %}
+<div class="actions"><a class="secondary-button" href="{% url 'workshop_update' workshop.pk %}">Edit workshop</a><a class="danger-button" href="{% url 'workshop_delete' workshop.pk %}">Delete</a></div>
+{% endif %}{% endif %}
+</article>
+{% endblock %}
