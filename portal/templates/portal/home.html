@@ -1,6 +1,172 @@
-{% extends 'portal/base.html' %}{% block title %}Campus Workshop Portal{% endblock %}{% block content %}
-<section class="hero"><div class="hero-content"><p class="kicker">LEARN · EXPLORE · CREATE</p><h1>Ideas move us<br><em>forward.</em></h1><p class="hero-copy">Discover practical workshops, inspiring speakers and new skills. Your next big idea starts here.</p><div class="hero-actions"><a class="primary-button" href="{% url 'workshop_list' %}">Explore workshops <span>↗</span></a>{% if user.is_authenticated %}<a class="outline-button" href="{% url 'proposal_create' %}">Share your idea</a>{% else %}<a class="outline-button" href="{% url 'signup' %}">Become a member</a>{% endif %}</div></div><div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-lines"></div><div class="art-caption"><span>01 / LEARNING COMMUNITY</span><b>Make something<br>meaningful.</b></div></div><div class="hero-bottom"><span>WORKSHOPS FOR THE CURIOUS</span><span>SCROLL TO EXPLORE ↓</span></div></section>
-<section class="intro-strip"><span class="gold-dot"></span><p>A space to turn curiosity into capability.</p><span class="strip-note">FOR STUDENTS · BY THE COMMUNITY</span></section>
-<section class="section wrap"><div class="section-head"><div><p class="kicker">ON THE CALENDAR</p><h2>Upcoming sessions</h2></div><a class="arrow-link" href="{% url 'workshop_list' %}">All workshops ↗</a></div><div class="workshop-grid">{% for workshop in workshops %}<article class="workshop-card"><div class="card-top"><span class="card-index">SESSION / 0{{ forloop.counter }}</span><span class="badge">UPCOMING</span></div><h3>{{ workshop.title }}</h3><p class="speaker">Presented by <strong>{{ workshop.speaker_name }}</strong></p><div class="card-meta"><span>◷ {{ workshop.session_date|date:"d M Y · H:i" }}</span><span>⌖ {{ workshop.venue }}</span></div><a class="card-link" href="{% url 'workshop_detail' workshop.pk %}">Discover session <span>↗</span></a></article>{% empty %}<article class="empty-state"><p>New sessions are on their way.</p><span>Check back soon for upcoming workshops.</span></article>{% endfor %}</div></section>
-<section class="feature-band"><div class="feature-mark">✳</div><div><p class="kicker">HAVE SOMETHING TO SHARE?</p><h2>Bring your idea<br>to the table.</h2><p>Have a skill, topic or experience worth sharing? Propose a workshop and help our community learn together.</p></div><a class="primary-button" href="{% if user.is_authenticated %}{% url 'proposal_create' %}{% else %}{% url 'signup' %}{% endif %}">Propose a workshop ↗</a></section>
+
+{% extends 'portal/base.html' %}
+
+{% block title %}Campus Workshop Portal{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="kicker">LEARN · EXPLORE · CREATE</p>
+
+        <h1>Ideas move us<br><em>forward.</em></h1>
+
+        <p class="hero-copy">
+            Discover practical workshops, inspiring speakers and new skills.
+            Your next big idea starts here.
+        </p>
+
+        <div class="hero-actions">
+            <a class="primary-button" href="{% url 'workshop_list' %}">
+                Explore workshops <span>↗</span>
+            </a>
+
+            {% if user.is_authenticated %}
+                <a class="outline-button" href="{% url 'proposal_create' %}">
+                    Share your idea
+                </a>
+            {% else %}
+                <a class="outline-button" href="{% url 'signup' %}">
+                    Become a member
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-art">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="hero-lines"></div>
+
+        <div class="art-caption">
+            <span>01 / LEARNING COMMUNITY</span>
+            <b>Make something<br>meaningful.</b>
+        </div>
+    </div>
+
+    <div class="hero-bottom">
+        <span>WORKSHOPS FOR THE CURIOUS</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+</section>
+
+<section class="intro-strip">
+    <span class="gold-dot"></span>
+    <p>A space to turn curiosity into capability.</p>
+    <span class="strip-note">FOR STUDENTS · BY THE COMMUNITY</span>
+</section>
+
+<section class="section wrap">
+    <div class="section-head">
+        <div>
+            <p class="kicker">ON THE CALENDAR</p>
+            <h2>Upcoming sessions</h2>
+        </div>
+
+        <a class="arrow-link" href="{% url 'workshop_list' %}">
+            All workshops ↗
+        </a>
+    </div>
+
+    <div class="workshop-grid">
+        {% for workshop in workshops %}
+
+            <article class="workshop-card">
+                <div class="card-top">
+                    <span class="card-index">
+                        SESSION / 0{{ forloop.counter }}
+                    </span>
+                    <span class="badge">UPCOMING</span>
+                </div>
+
+                <h3>{{ workshop.title }}</h3>
+
+                <p class="speaker">
+                    Presented by <strong>{{ workshop.speaker_name }}</strong>
+                </p>
+
+                <div class="card-meta">
+                    <span>
+                        ◷ {{ workshop.session_date|date:"d M Y · H:i" }}
+                    </span>
+                    <span>⌖ {{ workshop.venue }}</span>
+                </div>
+
+                <a class="card-link"
+                   href="{% url 'workshop_detail' workshop.pk %}">
+                    Discover session <span>↗</span>
+                </a>
+            </article>
+
+        {% empty %}
+
+            <article class="empty-state">
+                <div class="empty-top">
+                    <span class="empty-number">01 / WHAT'S NEXT</span>
+                    <span class="empty-symbol">✳</span>
+                </div>
+
+                <p class="empty-kicker">
+                    THE NEXT CHAPTER STARTS HERE
+                </p>
+
+                <h3>
+                    Something exciting<br>
+                    <em>is on the horizon.</em>
+                </h3>
+
+                <p class="empty-description">
+                    We're preparing new opportunities to learn, experiment
+                    and connect with inspiring people across campus.
+                    Your next learning experience could be just around the corner.
+                </p>
+
+                <div class="empty-categories">
+                    <div>
+                        <span>01</span>
+                        <strong>Technical Workshops</strong>
+                    </div>
+
+                    <div>
+                        <span>02</span>
+                        <strong>Research & Innovation</strong>
+                    </div>
+
+                    <div>
+                        <span>03</span>
+                        <strong>Expert Sessions</strong>
+                    </div>
+                </div>
+
+                <div class="empty-footer">
+                    <span>STAY CURIOUS. KEEP EXPLORING.</span>
+                    <a href="{% url 'workshop_list' %}">
+                        Explore all workshops ↗
+                    </a>
+                </div>
+            </article>
+
+        {% endfor %}
+    </div>
+</section>
+
+<section class="feature-band">
+    <div class="feature-mark">✳</div>
+
+    <div>
+        <p class="kicker">HAVE SOMETHING TO SHARE?</p>
+        <h2>Bring your idea<br>to the table.</h2>
+
+        <p>
+            Have a skill, topic or experience worth sharing?
+            Propose a workshop and help our community learn together.
+        </p>
+    </div>
+
+    <a class="primary-button"
+       href="{% if user.is_authenticated %}{% url 'proposal_create' %}{% else %}{% url 'signup' %}{% endif %}">
+        Propose a workshop ↗
+    </a>
+</section>
+
 {% endblock %}

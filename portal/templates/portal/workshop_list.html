@@ -1,1 +1,163 @@
-{% extends 'portal/base.html' %}{% block title %}Workshops | Campus Portal{% endblock %}{% block content %}<section class="catalog-hero"><p class="kicker">EXPLORE THE PROGRAM</p><h1>Workshops &<br><em>experiences.</em></h1><p>Meet mentors, learn hands-on and discover something new.</p>{% if user.is_authenticated %}<a class="primary-button" href="{% url 'workshop_create' %}">＋ Create workshop</a>{% endif %}</section><section class="section wrap"><div class="section-head"><div><p class="kicker">THE COLLECTION</p><h2>All sessions</h2></div><span class="strip-note">5 LISTINGS PER PAGE</span></div><div class="workshop-grid">{% for workshop in page_obj %}<article class="workshop-card"><div class="card-top"><span class="card-index">WORKSHOP / {{ workshop.pk|stringformat:'03d' }}</span>{% if workshop.is_upcoming %}<span class="badge">UPCOMING</span>{% else %}<span class="badge past">PAST</span>{% endif %}</div><h3>{{ workshop.title }}</h3><p class="speaker">Presented by <strong>{{ workshop.speaker_name }}</strong></p><div class="card-meta"><span>◷ {{ workshop.session_date|date:"d M Y · H:i" }}</span><span>⌖ {{ workshop.venue }}</span><span>♧ {{ workshop.seat_limit }} seats</span></div><a class="card-link" href="{% url 'workshop_detail' workshop.pk %}">View details <span>↗</span></a></article>{% empty %}<article class="empty-state"><p>No workshops have been listed yet.</p></article>{% endfor %}</div>{% if page_obj.paginator.num_pages > 1 %}<nav class="pagination">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}{% for number in page_obj.paginator.page_range %}<a class="{% if page_obj.number == number %}current{% endif %}" href="?page={{ number }}">{{ number }}</a>{% endfor %}{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</nav>{% endif %}<p class="page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</p></section>{% endblock %}
+
+{% extends 'portal/base.html' %}
+
+{% block title %}Explore Workshops | Campus Portal{% endblock %}
+
+{% block content %}
+
+<section class="catalog-hero">
+    <p class="kicker">DISCOVER · LEARN · CONNECT</p>
+
+    <h1>Find your next<br><em>learning experience.</em></h1>
+
+    <p>
+        Explore technical workshops, meet inspiring speakers
+        and discover opportunities to grow.
+    </p>
+
+    {% if user.is_authenticated %}
+        <a class="primary-button" href="{% url 'workshop_create' %}">
+            + Create a workshop
+        </a>
+    {% else %}
+        <a class="primary-button" href="{% url 'signup' %}">
+            Join the community ↗
+        </a>
+    {% endif %}
+</section>
+
+<section class="section wrap">
+
+    <div class="section-head">
+        <div>
+            <p class="kicker">THE COLLECTION</p>
+            <h2>Explore all sessions</h2>
+            <p class="catalog-count">
+                {{ total_workshops }} workshops in the collection
+            </p>
+        </div>
+
+        <span class="strip-note">5 LISTINGS PER PAGE</span>
+    </div>
+
+    {% if page_obj %}
+
+        <div class="workshop-grid">
+
+            {% for workshop in page_obj %}
+
+                <article class="workshop-card">
+
+                    <div class="card-top">
+                        <span class="card-index">
+                            SESSION / {{ workshop.pk|stringformat:'03d' }}
+                        </span>
+
+                        {% if workshop.is_upcoming %}
+                            <span class="badge">UPCOMING</span>
+                        {% else %}
+                            <span class="badge past">COMPLETED / PAST</span>
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ workshop.title }}</h3>
+
+                    <p class="speaker">
+                        Presented by
+                        <strong>{{ workshop.speaker_name }}</strong>
+                    </p>
+
+                    <div class="card-meta">
+                        <span>◷ {{ workshop.session_date|date:"d M Y · H:i" }}</span>
+                        <span>⌖ {{ workshop.venue }}</span>
+                        <span>♧ {{ workshop.seat_limit }} seats</span>
+                    </div>
+
+                    <a class="card-link"
+                       href="{% url 'workshop_detail' workshop.pk %}">
+                        Explore workshop <span>↗</span>
+                    </a>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <nav class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}">
+                        ← Previous
+                    </a>
+                {% endif %}
+
+                {% for number in page_obj.paginator.page_range %}
+                    <a
+                        class="{% if page_obj.number == number %}current{% endif %}"
+                        href="?page={{ number }}">
+                        {{ number }}
+                    </a>
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">
+                        Next →
+                    </a>
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+        <p class="page-info">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </p>
+
+    {% else %}
+
+        <section class="catalog-empty">
+
+            <div class="catalog-empty-art">
+                <span>✳</span>
+                <span>01</span>
+                <span>LEARNING STARTS HERE</span>
+            </div>
+
+            <div class="catalog-empty-content">
+
+                <p class="kicker">A NEW CHAPTER AWAITS</p>
+
+                <h2>
+                    Your next big idea<br>
+                    starts with <em>one session.</em>
+                </h2>
+
+                <p>
+                    Our workshop collection is getting ready for its next
+                    chapter. New opportunities to learn, collaborate and
+                    explore will appear here.
+                </p>
+
+                {% if user.is_authenticated %}
+                    <a class="primary-button"
+                       href="{% url 'workshop_create' %}">
+                        Create the first workshop ↗
+                    </a>
+                {% else %}
+                    <a class="primary-button" href="{% url 'signup' %}">
+                        Become a member ↗
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

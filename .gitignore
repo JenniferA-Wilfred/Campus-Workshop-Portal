@@ -1,8 +1,15 @@
 venv/
 __pycache__/
+<<<<<<< HEAD
 *.py[cod]
 .env
 db.sqlite3
 media/
 staticfiles/
 .DS_Store
+=======
+*.pyc
+.env
+db.sqlite3
+media/
+>>>>>>> c55384f15acb11d39e02582904df0681bf142b05

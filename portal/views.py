@@ -8,19 +8,38 @@ from django.utils import timezone
 from .models import Workshop, Profile, WorkshopProposal
 from .forms import SignupForm, WorkshopForm, ProposalForm, ProfilePhotoForm
 
+
 def home(request):
-    upcoming = Workshop.objects.filter(session_date__gte=timezone.now()).order_by('session_date')[:3]
-    return render(request, 'portal/home.html', {'workshops': upcoming})
+    upcoming = Workshop.objects.filter(
+        session_date__gte=timezone.now()
+    ).order_by('session_date')[:3]
+
+    featured = Workshop.objects.filter(
+        session_date__gte=timezone.now()
+    ).order_by('session_date').first()
+
+    total_workshops = Workshop.objects.count()
+
+    return render(request, 'portal/home.html', {
+        'workshops': upcoming,
+        'featured': featured,
+        'total_workshops': total_workshops,
+    })
+
 
 def workshop_list(request):
-    records = Workshop.objects.order_by('session_date')
+    records = Workshop.objects.select_related(
+        'created_by'
+    ).order_by('session_date')
+
     paginator = Paginator(records, 5)
-    page = request.GET.get('page', 1)
-    try:
-        page_obj = paginator.page(page)
-    except (PageNotAnInteger, EmptyPage):
-        page_obj = paginator.page(1)
-    return render(request, 'portal/workshop_list.html', {'page_obj': page_obj})
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    return render(request, 'portal/workshop_list.html', {
+        'page_obj': page_obj,
+        'total_workshops': paginator.count,
+    })
+
 
 def workshop_detail(request, pk):
     workshop = get_object_or_404(Workshop, pk=pk)

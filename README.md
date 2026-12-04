@@ -37,8 +37,11 @@ Create a GitHub repository, then add your own remote URL and push. Make further 
 
 ## Deployment
 Use the included `render.yaml` as a starting blueprint. Set DEBUG=False, a secret key, allowed host, database URL, and persistent media storage in the hosting provider. Verify provider settings and pricing before deployment.
+<<<<<<< HEAD
 
 ## Login and registration
 - The login page uses Django authentication (username + password). It is not a hard-coded sample password.
 - New users use the **Sign up** link under the login form, create a username, email and password, and are logged in after registration.
 - Login is server-side through Django; the reference Watch project's localStorage-only mock login was not copied.
+=======
+>>>>>>> c55384f15acb11d39e02582904df0681bf142b05
