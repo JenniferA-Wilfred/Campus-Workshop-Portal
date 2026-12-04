@@ -1,4 +1,4 @@
-Django==5.2.19
+﻿Django==5.2.19
 gunicorn
 whitenoise
 dj-database-url
